@@ -1,0 +1,75 @@
+Q.1)	Write a python program to implement list operations (any 5)                                        
+
+numbers = [10, 20, 30, 40, 50]
+print("Original List:", numbers)
+
+numbers.append(60)
+print("After Append:", numbers)
+
+numbers.insert(2, 25)
+print("After Insert at index 2:", numbers)
+
+numbers.remove(40)
+print("After Removing 40:", numbers)
+
+numbers[0] = 5
+print("After Updating index 0:", numbers)
+
+print("Is 30 in list?", 30 in numbers)
+
+numbers.sort()
+print("After Sorting:", numbers)
+
+
+
+Q.2)	Write a Python program to implement heuristic search algorithm
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F', 'G'],
+    'D': [],
+    'E': [],
+    'F': [],
+    'G': []
+}
+
+
+heuristic = {
+    'A': 6,
+    'B': 4,
+    'C': 3,
+    'D': 7,
+    'E': 2,
+    'F': 1,
+    'G': 0   
+}
+
+def best_first_search(start, goal):
+    open_list = [start]
+    closed_list = []
+
+    while open_list:
+       
+        current = min(open_list, key=lambda x: heuristic[x])
+        open_list.remove(current)
+        closed_list.append(current)
+
+        print("Visiting:", current)
+
+        
+        if current == goal:
+            print("\nGoal Found!")
+            return
+
+        
+        for neighbor in graph[current]:
+            if neighbor not in closed_list and neighbor not in open_list:
+                open_list.append(neighbor)
+
+    print("Goal Not Found!")
+
+start_node = 'A'
+goal_node = 'G'
+
+best_first_search(start_node, goal_node)

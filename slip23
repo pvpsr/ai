@@ -1,0 +1,57 @@
+ Q.1)Write a Program to Implement Tower of Hanoi using Python.
+
+
+def tower_of_hanoi(n, source, auxiliary, destination):
+    if n == 1:
+        print(f"Move disk 1 from {source} → {destination}")
+        return
+    
+    # Move n-1 disks from source to auxiliary
+    tower_of_hanoi(n - 1, source, destination, auxiliary)
+
+    # Move nth disk from source to destination
+    print(f"Move disk {n} from {source} → {destination}")
+
+    # Move n-1 disks from auxiliary to destination
+    tower_of_hanoi(n - 1, auxiliary, source, destination)
+
+
+
+n = int(input("Enter the number of disks: "))
+print("\nSteps to solve Tower of Hanoi:\n")
+tower_of_hanoi(n, 'A', 'B', 'C')
+
+Q.2)	Write a Python program for the following Cryptarithmetic problems
+SEND + MORE = MONEY
+
+
+from itertools import permutations
+
+
+letters = ('S','E','N','D','M','O','R','Y')
+
+digits = range(10)
+
+for perm in permutations(digits, len(letters)):
+    
+    
+    mapping = dict(zip(letters, perm))
+
+    )
+    if mapping['S'] == 0 or mapping['M'] == 0:
+        continue
+
+    # Construct the numbers SEND, MORE, MONEY
+    SEND  = mapping['S']*1000 + mapping['E']*100 + mapping['N']*10 + mapping['D']
+    MORE  = mapping['M']*1000 + mapping['O']*100 + mapping['R']*10 + mapping['E']
+    MONEY = mapping['M']*10000 + mapping['O']*1000 + mapping['N']*100 + mapping['E']*10 + mapping['Y']
+
+    if SEND + MORE == MONEY:
+        print("Solution Found!")
+        print("SEND  =", SEND)
+        print("MORE  =", MORE)
+        print("MONEY =", MONEY)
+        print("\nLetter Mappings:", mapping)
+        break
+else:
+    print("No solution found.")

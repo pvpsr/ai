@@ -1,0 +1,75 @@
+Q1) Write a python program to accept a number and check whether  prime or 
+
+# Python program to check whether a number is prime or not
+
+num = int(input("Enter a number: "))
+
+if num <= 1:
+    print(num, "is not a prime number")
+else:
+    is_prime = True
+
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            is_prime = False
+            break
+
+    if is_prime:
+        print(num, "is a prime number")
+    else:
+        print(num, "is not a prime number")
+
+
+Q.2)Write a Python program to solve 4 x 4 Queen  problem .
+
+
+
+N = 4
+def print_board(board):
+    for row in board:
+        print(row)
+    print()
+
+
+def is_safe(board, row, col):
+
+  
+    for i in range(col):
+        if board[row][i] == 1:
+            return False
+
+    i, j = row, col
+    while i >= 0 and j >= 0:
+        if board[i][j] == 1:
+            return False
+        i -= 1
+        j -= 1
+
+    i, j = row, col
+    while i < N and j >= 0:
+        if board[i][j] == 1:
+            return False
+        i += 1
+        j -= 1
+
+    return True
+
+def solve(board, col):
+    if col == N:
+        print_board(board)
+        return True
+
+    res = False
+    for row in range(N):
+
+        if is_safe(board, row, col):
+            board[row][col] = 1
+            res = solve(board, col + 1) or res
+            board[row][col] = 0  
+
+    return res
+
+
+# Main
+board = [[0 for i in range(N)] for j in range(N)]
+solve(board, 0)

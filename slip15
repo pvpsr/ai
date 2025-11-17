@@ -1,0 +1,60 @@
+Q.1)	Write a  python Program to print Fibonacci series                                            
+
+
+n = int(input("Enter how many terms you want: "))
+
+a, b = 0, 1
+
+print("Fibonacci Series:")
+for i in range(n):
+    print(a, end=" ")
+    a, b = b, a + b
+
+
+
+Q.2)	Write a program to implement Iterative Deepening DFS algorithm.[ Goal Node =G]
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F', 'G'],
+    'D': ['H', 'I'],
+    'E': [],
+    'F': ['K'],
+    'G': [],
+    'H': [],
+    'I': [],
+    'K': []
+}
+
+def DLS(start, goal, depth):
+    print(f"Visiting: {start}, Depth left: {depth}")
+
+    if start == goal:
+        return True
+
+    if depth <= 0:
+        return False
+
+    for child in graph[start]:
+        if DLS(child, goal, depth - 1):
+            return True
+    
+    return False
+
+def IDDFS(start, goal, max_depth):
+    for depth in range(max_depth + 1):
+        print(f"\n---- Searching at Depth Limit: {depth} ----")
+        if DLS(start, goal, depth):
+            print(f"\nGoal Node '{goal}' found at depth {depth}!")
+            return True
+
+    print("\nGoal not found within depth limit.")
+    return False
+
+start_node = 'A'
+goal_node = 'G'
+max_depth = 5
+
+IDDFS(start_node, goal_node, max_depth)
+
